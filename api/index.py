@@ -61,8 +61,9 @@ def analyze(text, packaging=None):
     scores = {"Water pollution": avg(cats["water"]), "Biodegradability": avg(cats["biodeg"]),
               "Environmental toxicity": avg(cats["tox"]),
               "Packaging": PACK.get(packaging) if packaging else None}
-    known = [v for v in scores.values() if v is not None]
-    overall = avg(known)
+    ing_known = [scores[k] for k in ("Water pollution", "Biodegradability", "Environmental toxicity") if scores[k] is not None]
+    # No overall score unless at least one ingredient was actually matched (packaging alone is not an assessment).
+    overall = avg(ing_known + ([scores["Packaging"]] if scores["Packaging"] is not None else [])) if ing_known else None
     total = len(found) + len(unknown)
     conf = round(100 * len(found) / total) if total else 0
     rating = None if overall is None else ("Eco-friendly" if overall >= 70 else "Moderate impact" if overall >= 40 else "High environmental impact")

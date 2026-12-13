@@ -26,9 +26,21 @@ fr.addEventListener("drop", e => setImg(e.dataTransfer.files[0]));
 
 function status(msg, err, busy) { const s = $("status"); s.className = "status" + (err ? " err" : ""); s.innerHTML = (busy ? '<span class="spin"></span>' : "") + msg; }
 
+// Upscale + grayscale + stretch contrast so small label print is easier for OCR.
+async function prep(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(3, Math.max(1, 2400 / bmp.width));
+  const c = document.createElement("canvas"); c.width = bmp.width * scale; c.height = bmp.height * scale;
+  const g = c.getContext("2d"); g.drawImage(bmp, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), px = d.data; let lo = 255, hi = 0;
+  for (let i = 0; i < px.length; i += 4) { const v = .3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2]; px[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+  const r = Math.max(1, hi - lo);
+  for (let i = 0; i < px.length; i += 4) { const v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / r)); px[i] = px[i + 1] = px[i + 2] = v; }
+  g.putImageData(d, 0, 0); return c;
+}
 async function ocr() {
   status("Reading the label… first run downloads the OCR model.", false, true);
-  const { data } = await Tesseract.recognize(imgFile, "eng");
+  const { data } = await Tesseract.recognize(await prep(imgFile), "eng");
   const t = data.text.replace(/\n+/g, " ");
   const m = t.match(/ingredients?\s*[:\-]?(.*)/i);
   return (m ? m[1] : t).trim();
@@ -40,7 +52,7 @@ async function analyze(demo) {
     let text = $("ings").value.trim();
     if (demo) { text = DEMO.text; $("ings").value = text; $("pname").value = DEMO.name; $("pbrand").value = "Demo brand"; $("ppack").value = "plastic"; }
     else if (!text && imgFile) { text = await ocr(); $("ings").value = text;
-      if (text.length < 10) throw new Error("No ingredient text found in the photo. Try a sharper, well-lit shot, or type the ingredients."); }
+      if (text.length < 10) { $("ings").value = ""; throw new Error("Couldn\u2019t read an ingredient list in this photo. Crop closely to the ingredient text in good light, or type the ingredients."); } }
     else if (!text) throw new Error("Add a photo or type the ingredients first.");
     status("Analyzing ingredients…", false, true);
     let r; try { r = await fetch(API + "/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, packaging: $("ppack").value || null, demo }) }); }
@@ -62,8 +74,9 @@ function render(j, demo) {
   $("banner").hidden = !demo; $("banner").textContent = "Demonstration data: this sample product and its results are illustrative, not verified measurements.";
   const o = j.overall;
   $("ring").innerHTML = o === null ? "<p>Not enough data to score.</p>" : `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="${color(o)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.267*o} 327" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Fraunces" font-size="30" font-weight="800" fill="#f3ead2">${o}</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#f3ead2">out of 100</text></svg>`;
-  $("rating").textContent = j.rating || "Insufficient data";
-  $("conf").textContent = `Confidence ${j.confidence}%: ${j.matched} of ${j.total} listed ingredients matched our database.`;
+  $("rating").textContent = j.rating || "Not enough data to score";
+  const food = $("pcat").value === "Food";
+  $("conf").textContent = (o === null ? "None of the listed ingredients are in our database yet, so no score is given. " + (food ? "The database currently covers personal-care and cleaning ingredients, not food. " : "") : "") + `Confidence ${j.confidence}%: ${j.matched} of ${j.total} listed ingredients matched our database.`;
   $("cats").innerHTML = Object.entries(j.scores).map(([k, v]) => v === null ? `<div class="bar"><div><span>${k}</span><span>No data</span></div><div class="track"></div></div>` :
     `<div class="bar"><div><span>${k}</span><span>${v}/100</span></div><div class="track"><div class="fill" style="width:${v}%;background:${color(v)}"></div></div></div>`).join("");
   $("method").textContent = j.method;
