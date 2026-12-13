@@ -13,77 +13,152 @@ document.querySelectorAll(".nav nav a").forEach(a => a.onclick = () => document.
 try { new QRCode($("qr"), { text: location.origin + location.pathname, width: 120, height: 120 }); } catch (e) {}
 
 // image handling
+let crop = null, dragStart = null;
+const fr = $("frame"), box = $("cropbox");
+const resetCrop = () => { crop = null; box.hidden = true; };
 const setImg = f => { if (!f || !f.type.startsWith("image/")) return status("Choose an image file (JPG, PNG or WebP).", true);
-  imgFile = f; $("preview").src = URL.createObjectURL(f); $("preview").hidden = false; $("empty").hidden = true; $("rm").hidden = false; status(""); };
-$("upl").onclick = () => $("file").click(); $("frame").onclick = () => !imgFile && $("file").click();
+  imgFile = f; resetCrop(); $("preview").src = URL.createObjectURL(f); $("preview").hidden = false; $("empty").hidden = true;
+  $("rm").hidden = $("read").hidden = $("cropHint").hidden = false; fr.classList.add("hasimg");
+  $("ings").value = ""; $("review").hidden = true; $("results").hidden = true; status(""); };
+$("upl").onclick = () => $("file").click(); fr.onclick = () => !imgFile && $("file").click();
 $("camBtn").onclick = () => $("cam").click();
 $("file").onchange = $("cam").onchange = e => setImg(e.target.files[0]);
-$("rm").onclick = () => { imgFile = null; $("preview").hidden = true; $("empty").hidden = false; $("rm").hidden = true; $("file").value = $("cam").value = ""; };
-const fr = $("frame");
+$("rm").onclick = () => { imgFile = null; resetCrop(); $("preview").hidden = true; $("empty").hidden = false;
+  $("rm").hidden = $("read").hidden = $("cropHint").hidden = true; fr.classList.remove("hasimg"); $("file").value = $("cam").value = ""; };
 ["dragover","dragenter"].forEach(ev => fr.addEventListener(ev, e => { e.preventDefault(); fr.classList.add("drag"); }));
 ["dragleave","drop"].forEach(ev => fr.addEventListener(ev, e => { e.preventDefault(); fr.classList.remove("drag"); }));
 fr.addEventListener("drop", e => setImg(e.dataTransfer.files[0]));
 
+// drag on the preview to choose the area to read
+const point = e => { const r = fr.getBoundingClientRect(); return { x: Math.max(0, Math.min(r.width, e.clientX - r.left)), y: Math.max(0, Math.min(r.height, e.clientY - r.top)) }; };
+fr.addEventListener("pointerdown", e => { if (!imgFile) return; e.preventDefault(); fr.setPointerCapture(e.pointerId); dragStart = point(e); resetCrop(); });
+fr.addEventListener("pointermove", e => { if (!dragStart) return; const p = point(e);
+  crop = { x: Math.min(p.x, dragStart.x), y: Math.min(p.y, dragStart.y), w: Math.abs(p.x - dragStart.x), h: Math.abs(p.y - dragStart.y) };
+  box.hidden = false; box.style.cssText = `left:${crop.x}px;top:${crop.y}px;width:${crop.w}px;height:${crop.h}px`; });
+fr.addEventListener("pointerup", () => { dragStart = null; if (crop && (crop.w < 20 || crop.h < 20)) resetCrop(); });
+fr.addEventListener("pointercancel", () => { dragStart = null; });
+
+// selected area in image pixels (the preview uses object-fit: contain)
+function cropPixels(bmp) {
+  if (!crop) return { x: 0, y: 0, w: bmp.width, h: bmp.height };
+  const r = fr.getBoundingClientRect(), k = Math.min(r.width / bmp.width, r.height / bmp.height);
+  const ox = (r.width - bmp.width * k) / 2, oy = (r.height - bmp.height * k) / 2;
+  const x = Math.max(0, (crop.x - ox) / k), y = Math.max(0, (crop.y - oy) / k);
+  const w = Math.min(bmp.width - x, (crop.x + crop.w - ox) / k - x), h = Math.min(bmp.height - y, (crop.y + crop.h - oy) / k - y);
+  return w > 10 && h > 10 ? { x, y, w, h } : { x: 0, y: 0, w: bmp.width, h: bmp.height };
+}
+
 function status(msg, err, busy) { const s = $("status"); s.className = "status" + (err ? " err" : ""); s.innerHTML = (busy ? '<span class="spin"></span>' : "") + msg; }
 
-// Upscale + grayscale + stretch contrast so small label print is easier for OCR.
+// Crop, resize, grayscale, stretch contrast and turn light-on-dark labels into dark-on-light.
 async function prep(file) {
-  const bmp = await createImageBitmap(file);
-  const scale = Math.min(3, Math.max(1, 2400 / bmp.width));
-  const c = document.createElement("canvas"); c.width = bmp.width * scale; c.height = bmp.height * scale;
-  const g = c.getContext("2d"); g.drawImage(bmp, 0, 0, c.width, c.height);
-  const d = g.getImageData(0, 0, c.width, c.height), px = d.data; let lo = 255, hi = 0;
-  for (let i = 0; i < px.length; i += 4) { const v = .3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2]; px[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
-  const r = Math.max(1, hi - lo);
-  for (let i = 0; i < px.length; i += 4) { const v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / r)); px[i] = px[i + 1] = px[i + 2] = v; }
+  const bmp = await createImageBitmap(file), a = cropPixels(bmp);
+  const scale = Math.min(4, 2200 / a.w, 3000 / a.h);
+  const c = document.createElement("canvas"); c.width = Math.round(a.w * scale); c.height = Math.round(a.h * scale);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  g.imageSmoothingQuality = "high"; g.drawImage(bmp, a.x, a.y, a.w, a.h, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), px = d.data, hist = new Array(256).fill(0), n = c.width * c.height;
+  for (let i = 0; i < px.length; i += 4) { const v = Math.round(.3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2]); px[i] = v; hist[v]++; }
+  const pct = p => { let sum = 0; for (let v = 0; v < 256; v++) { sum += hist[v]; if (sum >= n * p) return v; } return 255; };
+  const lo = pct(.01), r = Math.max(1, pct(.99) - lo), invert = pct(.5) < 110;
+  for (let i = 0; i < px.length; i += 4) { let v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / r)); if (invert) v = 255 - v; px[i] = px[i + 1] = px[i + 2] = v; }
   g.putImageData(d, 0, 0); return c;
 }
+let shaky = new Set(); // words the OCR itself was unsure about
+const key = w => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 async function ocr() {
   status("Reading the label… first run downloads the OCR model.", false, true);
   const { data } = await Tesseract.recognize(await prep(imgFile), "eng");
-  const t = data.text.replace(/\n+/g, " ");
-  const m = t.match(/ingredients?\s*[:\-]?(.*)/i);
-  return (m ? m[1] : t).trim();
+  shaky = new Set((data.words || []).filter(w => w.confidence < 75).map(w => key(w.text)).filter(w => w.length > 2));
+  let t = data.text.replace(/-\n/g, "").replace(/\n+/g, " ");
+  const m = t.match(/ingr[a-z]{3,7}\s*[:\-]?(.*)/i);
+  if (m) t = m[1];
+  t = t.split(/\b(?:nutrition facts|directions|warnings?|distributed by|manufactured|contains:|allergen)\b/i)[0];
+  return { text: t.trim(), heading: !!m };
 }
 
-async function analyze(demo) {
-  $("go").disabled = $("demo").disabled = true;
-  try {
-    let text = $("ings").value.trim();
-    if (demo) { text = DEMO.text; $("ings").value = text; $("pname").value = DEMO.name; $("pbrand").value = "Demo brand"; $("ppack").value = "plastic"; }
-    else if (!text && imgFile) { text = await ocr(); $("ings").value = text;
-      if (text.length < 10) { $("ings").value = ""; throw new Error("Couldn\u2019t read an ingredient list in this photo. Crop closely to the ingredient text in good light, or type the ingredients."); } }
-    else if (!text) throw new Error("Add a photo or type the ingredients first.");
-    status("Analyzing ingredients…", false, true);
-    let r; try { r = await fetch(API + "/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, packaging: $("ppack").value || null, demo }) }); }
-    catch { throw new Error("Can't reach the EcoScan server. If it was idle it may need ~1 minute to wake up – try again shortly."); }
-    const j = await r.json(); if (!r.ok) throw new Error(j.error || "Analysis failed.");
-    render(j, demo); status("");
-  } catch (e) { status(e.message, true); }
-  $("go").disabled = $("demo").disabled = false;
+async function post(path, body) {
+  let r; try { r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("Can't reach the EcoScan server. Check your connection and try again."); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "The server could not complete the request."); return j;
 }
-$("go").onclick = () => analyze(false); $("demo").onclick = () => analyze(true);
+
+// show uncertain words and suggested spellings; nothing changes until the user clicks
+let reviewRun = 0;
+async function review() {
+  const run = ++reviewRun, el = $("review"), text = $("ings").value.trim(), category = $("pcat").value;
+  if (!text || !category) { el.hidden = true; return; }
+  const { items } = await post("/api/check", { text, category });
+  if (run !== reviewRun) return;
+  const unsure = it => (it.text.split(/\s+/).some(w => shaky.has(key(w))));
+  const doubt = items.filter(it => !it.match || unsure(it));
+  el.hidden = false;
+  el.innerHTML = `<b>Check the list: ${items.filter(i => i.match).length} of ${items.length} names recognised.</b>` + doubt.map(it =>
+    `<div class="doubt"><mark>${esc(it.text)}</mark> ` + (it.match ? "<small>blurry in the photo, please compare with the label</small>" :
+      it.suggestions.length ? "Did you mean " + it.suggestions.map(s => `<button type="button" class="fix" data-from="${esc(it.text)}" data-to="${esc(s)}">${esc(s)}</button>`).join(" ") + "?" :
+      "<small>not recognised: edit it above if it is misspelled</small>") + "</div>").join("");
+}
+$("review").onclick = e => { const b = e.target.closest(".fix"); if (!b) return;
+  $("ings").value = $("ings").value.replace(b.dataset.from, () => b.dataset.to); $("results").hidden = true; review().catch(x => status(x.message, true)); };
+let timer; $("ings").oninput = () => { clearTimeout(timer); $("results").hidden = true; timer = setTimeout(() => review().catch(() => {}), 500); };
+$("pcat").onchange = () => { $("results").hidden = true; review().catch(() => {}); };
+
+async function readPhoto() {
+  const { text, heading } = await ocr();
+  if (text.length < 10) throw new Error("Couldn\u2019t read an ingredient list in this photo. Drag to select only the ingredients, use a sharper photo, or type them.");
+  $("ings").value = text;
+  await review();
+  status((heading ? "" : "No \u201cIngredients\u201d heading was found, so check that this really is the ingredient list. ") +
+    ($("pcat").value ? "Check and correct the text, then press Analyze product." : "Choose a category, check the text, then press Analyze product."));
+}
+
+async function run(task) {
+  $("go").disabled = $("demo").disabled = $("read").disabled = true;
+  try { await task(); } catch (e) { status(e.message, true); }
+  $("go").disabled = $("demo").disabled = $("read").disabled = false;
+}
+async function analyze(demo) {
+  if (demo) { shaky = new Set(); $("ings").value = DEMO.text; $("pname").value = DEMO.name; $("pbrand").value = "Demo brand"; $("pcat").value = "Personal care"; $("ppack").value = "plastic"; await review(); }
+  const text = $("ings").value.trim();
+  if (!text && imgFile) return readPhoto(); // the user confirms the text before analysis
+  if (!text) throw new Error("Add a photo or type the ingredients first.");
+  if (!$("pcat").value) throw new Error("Choose a product category first.");
+  status("Analyzing ingredients…", false, true);
+  const j = await post("/api/analyze", { text, category: $("pcat").value, packaging: $("ppack").value || null, demo });
+  render(j, demo); status("");
+}
+$("read").onclick = () => run(readPhoto);
+$("go").onclick = () => run(() => analyze(false)); $("demo").onclick = () => run(() => analyze(true));
 
 const DEMO = { name: "Herbal Care Shampoo (demo)", text: "Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Dimethicone, Glycerin, Sodium Chloride, Disodium EDTA, Citric Acid, Phenoxyethanol, Methylisothiazolinone, Parfum, Polyquaternium-10" };
 const color = v => v >= 70 ? "#a8c96b" : v >= 40 ? "#f2c94c" : "#f08a6b";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const tag = v => `<span class="tag t-${v}">${v}</span>`;
+const WORDS = { unknown: "Not assessed" };
+const tag = v => `<span class="tag t-${v}">${WORDS[v] || v}</span>`;
+const list = a => a.map(x => `<li>${x}</li>`).join("");
+const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.detail ? ", " + esc(s.detail) : ""}`;
 
 function render(j, demo) {
   $("results").hidden = false;
-  $("banner").hidden = !demo; $("banner").textContent = "Demonstration data: this sample product and its results are illustrative, not verified measurements.";
+  $("banner").hidden = !demo; $("banner").textContent = "Demo: this is an invented sample product. The ingredient ratings are the same reference data used for real scans.";
+  $("product").innerHTML = `<h3>${esc($("pname").value.trim() || "Unnamed product")}</h3><p>${esc($("pbrand").value.trim() || "Brand not given")} · ${esc(j.category)}</p>`;
   const o = j.overall;
-  $("ring").innerHTML = o === null ? "<p>Not enough data to score.</p>" : `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="${color(o)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.267*o} 327" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Fraunces" font-size="30" font-weight="800" fill="#f3ead2">${o}</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#f3ead2">out of 100</text></svg>`;
-  $("rating").textContent = j.rating || "Not enough data to score";
-  const food = $("pcat").value === "Food";
-  $("conf").textContent = (o === null ? "None of the listed ingredients are in our database yet, so no score is given. " + (food ? "The database currently covers personal-care and cleaning ingredients, not food. " : "") : "") + `Confidence ${j.confidence}%: ${j.matched} of ${j.total} listed ingredients matched our database.`;
-  $("cats").innerHTML = Object.entries(j.scores).map(([k, v]) => v === null ? `<div class="bar"><div><span>${k}</span><span>No data</span></div><div class="track"></div></div>` :
-    `<div class="bar"><div><span>${k}</span><span>${v}/100</span></div><div class="track"><div class="fill" style="width:${v}%;background:${color(v)}"></div></div></div>`).join("");
-  $("method").textContent = j.method;
+  $("ring").innerHTML = o === null ? "" : `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="${color(o)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.267*o} 327" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Fraunces" font-size="30" font-weight="800" fill="#f3ead2">${o}</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#f3ead2">out of 100</text></svg>`;
+  $("rating").textContent = j.rating || "Overall score: Not assessed";
+  $("conf").innerHTML = (j.reason ? esc(j.reason) + "<br><br>" : "") +
+    `<b>${j.matched}</b> ingredient(s) recognised, <b>${j.unmatched.length}</b> not identified.<br>Data confidence <b>${j.confidence}%</b>: ${j.verified} of ${j.assessable} non-water ingredients have sourced information.`;
+  const bars = Object.entries(j.categories).map(([k, c]) => `<div class="bar"><div><span>${k}</span><span>${c.score === null ? "Not assessed" : c.score + "/100"}</span></div><div class="track">${c.score === null ? "" : `<div class="fill" style="width:${c.score}%;background:${color(c.score)}"></div>`}</div><small>Data for ${c.known} of ${c.of} non-water ingredients</small></div>`).join("");
+  const p = j.packaging;
+  $("cats").innerHTML = bars + `<div class="bar"><div><span>Packaging sustainability</span><span>Not scored</span></div><small>${p.text ? esc(p.text) : "Not assessed: no packaging material selected."}${p.source ? " Source: " + link(p.source) : ""}</small></div>`;
+  $("method").innerHTML = list(j.method.map(esc));
+  const plain = ["A higher score means fewer concerns for rivers and lakes after the product is washed away. It does not measure health or safety."];
+  if (["Food", "Beverage", "Snack"].includes(j.category)) plain[0] = "Food and drinks are not scored here. The table below shows the few things the sources say about individual ingredients.";
+  if (j.concerns.length) plain.push("Worth a closer look: " + esc(j.concerns.join(", ")) + ". Each is rated high for pollution or toxicity, or does not break down easily.");
+  if (j.unmatched.length || j.verified < j.assessable) plain.push("Some ingredients have no data. That does not mean they are harmless.");
+  $("plain").innerHTML = list(plain);
   $("aiBox").hidden = !j.ai_summary; if (j.ai_summary) $("ai").textContent = j.ai_summary;
-  $("rows").innerHTML = j.ingredients.map(i => `<tr><td><b>${esc(i.inci)}</b></td><td>${esc(i.func)}</td><td>${tag(i.water)}</td><td>${tag(i.biodeg)}</td><td>${tag(i.tox)}</td><td>${esc(i.note)}<br><small>Source: ${esc(i.source)}</small></td></tr>`).join("");
-  $("unmatched").textContent = j.unmatched.length ? "Not in database (not scored): " + j.unmatched.join(", ") : "";
-  $("altTitle").hidden = !j.alternatives.length;
-  $("alts").innerHTML = j.alternatives.map(a => `<article class="glass"><div class="emoji">${a.emoji}</div><h3>${esc(a.name)}</h3><p><small>${esc(a.brand)}</small></p><p>${esc(a.why)}</p><p class="fine">${esc(a.demo_note)} No score is given because none has been measured.</p></article>`).join("");
+  $("rows").innerHTML = j.ingredients.map(i => `<tr><td><b>${esc(i.name)}</b><br><small>${esc(i.category)}</small></td><td>${esc(i.function)}</td><td>${tag(i.water)}</td><td>${tag(i.biodeg)}</td><td>${tag(i.tox)}</td><td>${esc(i.impact)}<br><small>${i.status === "verified" ? "Sourced · " + esc(i.confidence) + " confidence · " + i.sources.map(link).join("; ") : "Needs verification · no source yet"}</small></td></tr>`).join("");
+  $("unmatched").textContent = j.unmatched.length ? "Not identified (not scored): " + j.unmatched.map(u => u.text + (u.suggestions.length ? ` (similar to ${u.suggestions.join(" or ")}?)` : "")).join(", ") : "";
+  $("tipsBox").hidden = !j.tips.length; $("tips").innerHTML = list(j.tips.map(esc));
   $("results").scrollIntoView({ behavior: "smooth" });
 }

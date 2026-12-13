@@ -41,16 +41,19 @@
  <h2>Scan your product</h2>
  <div class="scan-grid">
   <div class="glass scan-card">
-   <div class="frame" id="frame"><div class="corners"></div><img id="preview" alt="Product preview" hidden><div class="empty" id="empty"><span>🌱</span>Drop a photo of the ingredient label here</div></div>
+   <div class="frame" id="frame"><div class="corners"></div><div id="cropbox" class="cropbox" hidden></div><img id="preview" alt="Product preview" hidden><div class="empty" id="empty"><span>🌱</span>Drop a photo of the ingredient label here</div></div>
    <input type="file" id="file" accept="image/*" hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
    <div class="btns"><button class="btn primary" id="upl">Upload image</button><button class="btn ghost" id="camBtn">Use camera</button><button class="btn ghost" id="rm" hidden>Remove image</button></div>
+   <p class="hint" id="cropHint" hidden>Tip: drag on the photo to select only the ingredient list, then press Read text.</p>
+   <div class="btns"><button class="btn primary" id="read" hidden>Read text</button></div>
   </div>
   <div class="glass scan-card">
    <label>Product name <input id="pname" placeholder="e.g. Herbal shampoo"></label>
    <label>Brand <input id="pbrand" placeholder="Optional"></label>
-   <label>Category <select id="pcat"><option>Personal care</option><option>Household cleaning</option><option>Food</option><option>Other</option></select></label>
+   <label>Category <select id="pcat"><option value="">Choose a category…</option><option>Personal care</option><option>Household cleaning</option><option>Food</option><option>Beverage</option><option>Snack</option><option>Other</option></select></label>
    <label>Packaging <select id="ppack"><option value="">Not specified</option><option value="plastic">Plastic</option><option value="bioplastic">Bioplastic</option><option value="glass">Glass</option><option value="metal">Metal</option><option value="paper">Paper / cardboard</option></select></label>
    <label>Ingredients <small>Filled from the photo by OCR. Check and correct it, or type your own.</small><textarea id="ings" rows="5" placeholder="Aqua, Sodium Laureth Sulfate, Glycerin…"></textarea></label>
+   <div id="review" class="review" hidden></div>
    <div class="btns"><button class="btn primary" id="go">Analyze product</button><button class="btn ghost" id="demo">Try the demo shampoo</button></div>
    <p class="status" id="status" role="status"></p>
   </div>
@@ -61,13 +64,14 @@
  <h2>Analysis</h2>
  <div class="banner" id="banner"></div>
  <div class="res-grid">
+  <div class="glass wide" id="product"></div>
   <div class="glass ring-card"><div id="ring"></div><h3 id="rating"></h3><p id="conf"></p></div>
-  <div class="glass"><h3>Environmental categories</h3><div id="cats"></div><p class="fine" id="method"></p></div>
+  <div class="glass"><h3>Environmental categories</h3><div id="cats"></div><details><summary>How are these scores calculated?</summary><ul class="fine" id="method"></ul></details></div>
  </div>
+ <div class="glass"><h3>In plain words</h3><ul id="plain"></ul></div>
  <div class="glass" id="aiBox" hidden><h3>AI-generated summary</h3><p id="ai"></p><p class="fine">Generated from the matched data above. It is not a verified source.</p></div>
- <div class="glass"><h3>Ingredients</h3><div class="tablewrap"><table><thead><tr><th>Ingredient</th><th>Role</th><th>Water</th><th>Biodegradable</th><th>Toxicity</th><th>Notes &amp; source</th></tr></thead><tbody id="rows"></tbody></table></div><p id="unmatched" class="fine"></p></div>
- <h3 class="alt-title" id="altTitle" hidden>Lower-impact alternatives to look for</h3>
- <div class="alts" id="alts"></div>
+ <div class="glass"><h3>Ingredients</h3><div class="tablewrap"><table><thead><tr><th>Ingredient</th><th>Role</th><th>Water</th><th>Biodegradable</th><th>Toxicity</th><th>What we know &amp; source</th></tr></thead><tbody id="rows"></tbody></table></div><p id="unmatched" class="fine"></p></div>
+ <div class="glass"><h3>Eco-friendly alternatives</h3><p id="alts">No verified alternatives are currently available.</p><div id="tipsBox"><h4>General suggestions (not verified product recommendations)</h4><ul id="tips"></ul></div></div>
 </section>
 
 <section id="how" class="band"><div class="wrap">

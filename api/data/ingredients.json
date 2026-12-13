@@ -1,26 +1,2235 @@
 {
- "_note": "Starter reference set. Qualitative flags summarise commonly published regulatory/safety-assessment findings. Review and extend against primary sources (ECHA, EU Ecolabel, CIR, OECD 301 tests) before presenting as verified.",
+ "_note": "status=verified means the values or note were taken from the listed source. needs_verification entries are recognised names only and are never scored. DID values were transcribed with an automated page reader: spot-check them against the PDF.",
  "ingredients": [
-  {"inci":"Aqua","aliases":["water","eau"],"function":"Solvent","water":"low","biodeg":"yes","tox":"low","note":"Water; no environmental concern.","source":"General knowledge"},
-  {"inci":"Sodium Laureth Sulfate","aliases":["sles"],"function":"Cleansing surfactant","water":"medium","biodeg":"yes","tox":"medium","note":"Readily biodegradable, but surfactants can be toxic to aquatic organisms at higher concentrations.","source":"EU Detergents Regulation / ECHA"},
-  {"inci":"Sodium Lauryl Sulfate","aliases":["sls","sodium dodecyl sulfate"],"function":"Cleansing surfactant","water":"medium","biodeg":"yes","tox":"medium","note":"Readily biodegradable; classified as harmful to aquatic life at high concentrations.","source":"ECHA"},
-  {"inci":"Cocamidopropyl Betaine","aliases":["capb"],"function":"Mild surfactant, foam booster","water":"medium","biodeg":"yes","tox":"medium","note":"Biodegradable; some aquatic toxicity reported for the surfactant class.","source":"ECHA"},
-  {"inci":"Dimethicone","aliases":["silicone"],"function":"Conditioning silicone","water":"medium","biodeg":"no","tox":"low","note":"Not readily biodegradable; low acute toxicity but persistence is debated.","source":"ECHA / CIR"},
-  {"inci":"Glycerin","aliases":["glycerol"],"function":"Humectant","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable, low concern.","source":"CIR"},
-  {"inci":"Sodium Chloride","aliases":["salt"],"function":"Viscosity adjuster","water":"low","biodeg":"yes","tox":"low","note":"Inorganic salt; low concern at cosmetic levels.","source":"General knowledge"},
-  {"inci":"Citric Acid","aliases":[],"function":"pH adjuster","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable.","source":"CIR"},
-  {"inci":"Disodium EDTA","aliases":["edta","tetrasodium edta"],"function":"Chelating agent","water":"high","biodeg":"no","tox":"medium","note":"Poorly biodegradable; can persist in water and mobilise metals.","source":"ECHA / EU risk assessments"},
-  {"inci":"Phenoxyethanol","aliases":[],"function":"Preservative","water":"low","biodeg":"partial","tox":"medium","note":"Moderately biodegradable; some aquatic toxicity data.","source":"ECHA / CIR"},
-  {"inci":"Methylisothiazolinone","aliases":["mit"],"function":"Preservative (biocide)","water":"high","biodeg":"partial","tox":"high","note":"Biocide classified as very toxic to aquatic life.","source":"ECHA"},
-  {"inci":"Sodium Benzoate","aliases":[],"function":"Preservative","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable.","source":"CIR"},
-  {"inci":"Polyquaternium-10","aliases":["polyquaternium 10"],"function":"Conditioning polymer","water":"medium","biodeg":"partial","tox":"unknown","note":"Cationic polymer; limited public biodegradation data.","source":"Limited data"},
-  {"inci":"Parfum","aliases":["fragrance","perfume","aroma"],"function":"Fragrance (undisclosed mixture)","water":"unknown","biodeg":"unknown","tox":"unknown","note":"Composition is undisclosed, so impact cannot be assessed.","source":"-"},
-  {"inci":"Polyethylene","aliases":["microbeads","polyethylene beads"],"function":"Exfoliant (microplastic)","water":"high","biodeg":"no","tox":"medium","note":"Microplastics persist in waterways; banned in rinse-off products in several countries.","source":"EU / national microbead bans"},
-  {"inci":"Sodium Tripolyphosphate","aliases":["phosphates","sodium phosphate"],"function":"Builder (detergents)","water":"high","biodeg":"no","tox":"low","note":"Phosphates contribute to eutrophication of water bodies.","source":"EU Detergents Regulation"}
- ],
- "alternatives":[
-  {"name":"Solid shampoo bar","brand":"Example brand (demo)","emoji":"🧼","why":"No plastic bottle and little or no water in the formula.","demo_note":"Illustrative product type, not a verified product."},
-  {"name":"Refillable shampoo, short ingredient list","brand":"Example brand (demo)","emoji":"♻️","why":"Reusable packaging and fewer persistent ingredients.","demo_note":"Illustrative product type, not a verified product."},
-  {"name":"Certified-ecolabel shampoo","brand":"Example brand (demo)","emoji":"🌿","why":"Ecolabel schemes (e.g. EU Ecolabel) set limits on hazardous and poorly biodegradable ingredients.","demo_note":"Illustrative product type, not a verified product."}
+  {
+   "name": "Sodium Laureth Sulfate",
+   "aliases": [
+    "sles",
+    "sodium lauryl ether sulfate",
+    "sodium laureth sulphate"
+   ],
+   "category": "Surfactant",
+   "function": "Cleansing and foaming",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2009,
+    "lc50_mg_l": 4.6,
+    "noec_mg_l": 0.14,
+    "tf_chronic": 0.014,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 3571
+   },
+   "water": "medium",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 4.6 mg/L. About 3,571 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2009"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Lauryl Sulfate",
+   "aliases": [
+    "sls",
+    "sodium dodecyl sulfate",
+    "sodium lauryl sulphate"
+   ],
+   "category": "Surfactant",
+   "function": "Cleansing and foaming",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2005,
+    "lc50_mg_l": 2.8,
+    "noec_mg_l": 0.391,
+    "tf_chronic": 0.0391,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 1279
+   },
+   "water": "medium",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 2.8 mg/L. About 1,279 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2005"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Linear Alkylbenzene Sulfonate",
+   "aliases": [
+    "sodium dodecylbenzenesulfonate",
+    "las",
+    "linear alkyl benzene sulphonate"
+   ],
+   "category": "Surfactant",
+   "function": "Detergent",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2001,
+    "lc50_mg_l": 4.1,
+    "noec_mg_l": 0.69,
+    "tf_chronic": 0.069,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 725
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 4.1 mg/L. About 725 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2001"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Cocamidopropyl Betaine",
+   "aliases": [
+    "capb",
+    "cocoamidopropyl betaine"
+   ],
+   "category": "Surfactant",
+   "function": "Mild cleanser, foam booster",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2202,
+    "lc50_mg_l": 0.925,
+    "noec_mg_l": 0.135,
+    "tf_chronic": 0.0135,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 3704
+   },
+   "water": "medium",
+   "biodeg": "yes",
+   "tox": "high",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 0.925 mg/L. About 3,704 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2202"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Decyl Glucoside",
+   "aliases": [
+    "caprylyl/capryl glucoside"
+   ],
+   "category": "Surfactant",
+   "function": "Mild cleanser",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2134,
+    "lc50_mg_l": 28,
+    "noec_mg_l": 1.75,
+    "tf_chronic": 0.175,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 286
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 28 mg/L. About 286 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2134"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Coco-Glucoside",
+   "aliases": [
+    "coco glucoside"
+   ],
+   "category": "Surfactant",
+   "function": "Mild cleanser",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2136,
+    "lc50_mg_l": 8.7,
+    "noec_mg_l": 1.75,
+    "tf_chronic": 0.175,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 286
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 8.7 mg/L. About 286 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2136"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Lauryl Glucoside",
+   "aliases": [],
+   "category": "Surfactant",
+   "function": "Mild cleanser",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2136,
+    "lc50_mg_l": 8.7,
+    "noec_mg_l": 1.75,
+    "tf_chronic": 0.175,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 286
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 8.7 mg/L. About 286 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2136"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Lauramine Oxide",
+   "aliases": [
+    "lauryl dimethylamine oxide"
+   ],
+   "category": "Surfactant",
+   "function": "Cleanser, foam booster",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2206,
+    "lc50_mg_l": 0.134,
+    "noec_mg_l": 0.067,
+    "tf_chronic": 0.0067,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 7463
+   },
+   "water": "medium",
+   "biodeg": "yes",
+   "tox": "high",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 0.134 mg/L. About 7,463 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2206"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Dimethicone",
+   "aliases": [
+    "polydimethylsiloxane",
+    "silicone"
+   ],
+   "category": "Silicone",
+   "function": "Conditioning, anti-foam",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2621,
+    "lc50_mg_l": 100,
+    "noec_mg_l": null,
+    "tf_chronic": 0.1,
+    "degradation_factor": 1,
+    "aerobic": "P",
+    "dilution_litres_per_g": 10000
+   },
+   "water": "high",
+   "biodeg": "no",
+   "tox": "medium",
+   "impact": "Listed as persistent. Acute aquatic LC50/EC50 100 mg/L. About 10,000 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2621"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Glycerin",
+   "aliases": [
+    "glycerol",
+    "glycerine"
+   ],
+   "category": "Polyol",
+   "function": "Humectant",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2503,
+    "lc50_mg_l": 885,
+    "noec_mg_l": null,
+    "tf_chronic": 0.177,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 282
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 885 mg/L. About 282 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2503"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Sorbitol",
+   "aliases": [],
+   "category": "Polyol",
+   "function": "Humectant, sweetener",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2503,
+    "lc50_mg_l": 885,
+    "noec_mg_l": null,
+    "tf_chronic": 0.177,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 282
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 885 mg/L. About 282 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2503"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Propylene Glycol",
+   "aliases": [
+    "propanediol-1,2"
+   ],
+   "category": "Solvent",
+   "function": "Solvent, humectant",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2581,
+    "lc50_mg_l": 32000,
+    "noec_mg_l": null,
+    "tf_chronic": 32,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 2
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 32000 mg/L. About 2 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2581"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Alcohol",
+   "aliases": [
+    "ethanol",
+    "alcohol denat",
+    "denatured alcohol",
+    "ethyl alcohol"
+   ],
+   "category": "Solvent",
+   "function": "Solvent",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2529,
+    "lc50_mg_l": 1000,
+    "noec_mg_l": null,
+    "tf_chronic": 1,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 50
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 1000 mg/L. About 50 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2529"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Citric Acid",
+   "aliases": [],
+   "category": "Acid",
+   "function": "pH adjuster, flavour",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2506,
+    "lc50_mg_l": 825,
+    "noec_mg_l": 80,
+    "tf_chronic": 1.6,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 31
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 825 mg/L. About 31 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2506"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Citrate",
+   "aliases": [
+    "trisodium citrate",
+    "sodium citrates"
+   ],
+   "category": "Acid salt",
+   "function": "Buffer",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2506,
+    "lc50_mg_l": 825,
+    "noec_mg_l": 80,
+    "tf_chronic": 1.6,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 31
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 825 mg/L. About 31 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2506"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Lactic Acid",
+   "aliases": [],
+   "category": "Acid",
+   "function": "pH adjuster",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2568,
+    "lc50_mg_l": 130,
+    "noec_mg_l": null,
+    "tf_chronic": 0.13,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 385
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 130 mg/L. About 385 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2568"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Gluconate",
+   "aliases": [],
+   "category": "Chelator",
+   "function": "Binds minerals",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2591,
+    "lc50_mg_l": 10000,
+    "noec_mg_l": null,
+    "tf_chronic": 1,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 50
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 10000 mg/L. About 50 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2591"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Disodium EDTA",
+   "aliases": [
+    "edta",
+    "tetrasodium edta",
+    "calcium disodium edta"
+   ],
+   "category": "Chelator",
+   "function": "Binds metals",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2511,
+    "lc50_mg_l": 121,
+    "noec_mg_l": 22,
+    "tf_chronic": 0.44,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 1136
+   },
+   "water": "medium",
+   "biodeg": "partial",
+   "tox": "low",
+   "impact": "Listed as inherently (slowly) biodegradable. Acute aquatic LC50/EC50 121 mg/L. About 1,136 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2511"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Tetrasodium Glutamate Diacetate",
+   "aliases": [
+    "glda"
+   ],
+   "category": "Chelator",
+   "function": "Binds metals",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2510,
+    "lc50_mg_l": 100,
+    "noec_mg_l": 100,
+    "tf_chronic": 10,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 5
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 100 mg/L. About 5 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2510"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Trisodium Dicarboxymethyl Alaninate",
+   "aliases": [
+    "mgda",
+    "methylglycinediacetic acid"
+   ],
+   "category": "Chelator",
+   "function": "Binds metals",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2608,
+    "lc50_mg_l": 100,
+    "noec_mg_l": 100,
+    "tf_chronic": 10,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 5
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 100 mg/L. About 5 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2608"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Phenoxyethanol",
+   "aliases": [],
+   "category": "Preservative",
+   "function": "Preservative",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2419,
+    "lc50_mg_l": 291,
+    "noec_mg_l": 9.43,
+    "tf_chronic": 0.943,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 53
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 291 mg/L. About 53 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2419"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Methylisothiazolinone",
+   "aliases": [
+    "mit"
+   ],
+   "category": "Preservative",
+   "function": "Biocide",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2411,
+    "lc50_mg_l": 0.16,
+    "noec_mg_l": 0.03,
+    "tf_chronic": 0.003,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 166667
+   },
+   "water": "high",
+   "biodeg": "partial",
+   "tox": "high",
+   "impact": "Listed as inherently (slowly) biodegradable. Acute aquatic LC50/EC50 0.16 mg/L. About 166,667 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2411"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Benzisothiazolinone",
+   "aliases": [
+    "bit"
+   ],
+   "category": "Preservative",
+   "function": "Biocide",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2401,
+    "lc50_mg_l": 0.11,
+    "noec_mg_l": 0.04,
+    "tf_chronic": 0.004,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 125000
+   },
+   "water": "high",
+   "biodeg": "partial",
+   "tox": "high",
+   "impact": "Listed as inherently (slowly) biodegradable. Acute aquatic LC50/EC50 0.11 mg/L. About 125,000 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2401"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Methylchloroisothiazolinone",
+   "aliases": [
+    "cmit",
+    "mci"
+   ],
+   "category": "Preservative",
+   "function": "Biocide (used with MIT)",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2410,
+    "lc50_mg_l": 0.048,
+    "noec_mg_l": 0.0012,
+    "tf_chronic": 0.00012,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 4166667
+   },
+   "water": "high",
+   "biodeg": "partial",
+   "tox": "high",
+   "impact": "Listed as inherently (slowly) biodegradable. Acute aquatic LC50/EC50 0.048 mg/L. About 4,166,667 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2410"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Benzoate",
+   "aliases": [
+    "e211"
+   ],
+   "category": "Preservative",
+   "function": "Preservative",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2415,
+    "lc50_mg_l": 24.8,
+    "noec_mg_l": 0.09,
+    "tf_chronic": 0.0018,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 27778
+   },
+   "water": "high",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 24.8 mg/L. About 27,778 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2415"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Potassium Sorbate",
+   "aliases": [
+    "sorbic acid",
+    "e202"
+   ],
+   "category": "Preservative",
+   "function": "Preservative",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2420,
+    "lc50_mg_l": 24.1,
+    "noec_mg_l": null,
+    "tf_chronic": 0.0241,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 2075
+   },
+   "water": "medium",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 24.1 mg/L. About 2,075 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2420"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Methylparaben",
+   "aliases": [
+    "ethylparaben",
+    "propylparaben"
+   ],
+   "category": "Preservative",
+   "function": "Preservative",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2413,
+    "lc50_mg_l": 15.4,
+    "noec_mg_l": null,
+    "tf_chronic": 0.00308,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 16234
+   },
+   "water": "high",
+   "biodeg": "yes",
+   "tox": "medium",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 15.4 mg/L. About 16,234 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2413"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Parfum",
+   "aliases": [
+    "fragrance",
+    "perfume",
+    "aroma"
+   ],
+   "category": "Fragrance",
+   "function": "Undisclosed scent mixture",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2549,
+    "lc50_mg_l": 2,
+    "noec_mg_l": null,
+    "tf_chronic": 0.002,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 250000
+   },
+   "water": "high",
+   "biodeg": "partial",
+   "tox": "medium",
+   "impact": "The mixture is undisclosed. The rating uses the DID list default for 'perfume (if not otherwise specified)', so it is a low-confidence estimate.",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2549"
+    }
+   ],
+   "confidence": "low",
+   "status": "verified"
+  },
+  {
+   "name": "Xanthan Gum",
+   "aliases": [],
+   "category": "Thickener",
+   "function": "Thickener",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2596,
+    "lc50_mg_l": 490,
+    "noec_mg_l": null,
+    "tf_chronic": 0.49,
+    "degradation_factor": 0.05,
+    "aerobic": "R",
+    "dilution_litres_per_g": 102
+   },
+   "water": "low",
+   "biodeg": "yes",
+   "tox": "low",
+   "impact": "Listed as readily biodegradable. Acute aquatic LC50/EC50 490 mg/L. About 102 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2596"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Cellulose Gum",
+   "aliases": [
+    "carboxymethylcellulose",
+    "cmc",
+    "sodium carboxymethylcellulose"
+   ],
+   "category": "Thickener",
+   "function": "Thickener",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "data": {
+    "did_row": 2533,
+    "lc50_mg_l": 250,
+    "noec_mg_l": null,
+    "tf_chronic": 0.05,
+    "degradation_factor": 0.5,
+    "aerobic": "I",
+    "dilution_litres_per_g": 10000
+   },
+   "water": "high",
+   "biodeg": "partial",
+   "tox": "low",
+   "impact": "Listed as inherently (slowly) biodegradable. Acute aquatic LC50/EC50 250 mg/L. About 10,000 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2533"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Tripolyphosphate",
+   "aliases": [
+    "phosphates",
+    "stpp",
+    "pentasodium triphosphate"
+   ],
+   "category": "Builder",
+   "function": "Water softener",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2504,
+    "lc50_mg_l": 160,
+    "noec_mg_l": null,
+    "tf_chronic": 0.16,
+    "degradation_factor": 0.05,
+    "aerobic": "NA",
+    "dilution_litres_per_g": 312
+   },
+   "water": "high",
+   "biodeg": "unknown",
+   "tox": "low",
+   "impact": "Phosphates from detergents contribute to eutrophication (excess algae growth that starves water of oxygen).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2504"
+    },
+    {
+     "title": "Regulation (EU) No 259/2012 on phosphates in detergents (recital 1)",
+     "url": "https://www.legislation.gov.uk/eur/2012/259/introduction"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Percarbonate",
+   "aliases": [],
+   "category": "Bleach",
+   "function": "Oxygen bleach",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2526,
+    "lc50_mg_l": 4.9,
+    "noec_mg_l": 0.7,
+    "tf_chronic": 0.014,
+    "degradation_factor": 0.01,
+    "aerobic": "NA",
+    "dilution_litres_per_g": 714
+   },
+   "water": "low",
+   "biodeg": "unknown",
+   "tox": "medium",
+   "impact": "Listed as biodegradation not applicable (inorganic). Acute aquatic LC50/EC50 4.9 mg/L. About 714 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2526"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Hydrogen Peroxide",
+   "aliases": [],
+   "category": "Bleach",
+   "function": "Bleach",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2527,
+    "lc50_mg_l": 2.4,
+    "noec_mg_l": 0.22,
+    "tf_chronic": 0.0044,
+    "degradation_factor": 0.01,
+    "aerobic": "NA",
+    "dilution_litres_per_g": 2273
+   },
+   "water": "medium",
+   "biodeg": "unknown",
+   "tox": "medium",
+   "impact": "Listed as biodegradation not applicable (inorganic). Acute aquatic LC50/EC50 2.4 mg/L. About 2,273 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2527"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Zeolite",
+   "aliases": [],
+   "category": "Builder",
+   "function": "Water softener",
+   "domains": [
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2505,
+    "lc50_mg_l": 100,
+    "noec_mg_l": 100,
+    "tf_chronic": 2,
+    "degradation_factor": 1,
+    "aerobic": "NA",
+    "dilution_litres_per_g": 500
+   },
+   "water": "low",
+   "biodeg": "unknown",
+   "tox": "medium",
+   "impact": "Listed as biodegradation not applicable (inorganic). Acute aquatic LC50/EC50 100 mg/L. About 500 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2505"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Sodium Polyacrylate",
+   "aliases": [
+    "polycarboxylate"
+   ],
+   "category": "Polymer",
+   "function": "Dispersant",
+   "domains": [
+    "personal",
+    "cleaning"
+   ],
+   "data": {
+    "did_row": 2507,
+    "lc50_mg_l": 40,
+    "noec_mg_l": 12,
+    "tf_chronic": 1.2,
+    "degradation_factor": 1,
+    "aerobic": "P",
+    "dilution_litres_per_g": 833
+   },
+   "water": "low",
+   "biodeg": "no",
+   "tox": "medium",
+   "impact": "Listed as persistent. Acute aquatic LC50/EC50 40 mg/L. About 833 litres of water to dilute 1 g (chronic, after degradation).",
+   "sources": [
+    {
+     "title": "European Commission, EU Ecolabel Detergent Ingredient Database (DID list) Part A, 2016",
+     "url": "https://environment.ec.europa.eu/document/download/6c2ada27-b5be-4a0d-ae05-660802629210_en?filename=DID+List+PART+A+2016+FINAL.pdf",
+     "detail": "row 2507"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Sucralose",
+   "aliases": [
+    "e955"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "no",
+   "tox": "unknown",
+   "impact": "Highly resistant to degradation; wastewater treatment removes very little, so it is found in rivers. No toxicity rating is assigned.",
+   "sources": [
+    {
+     "title": "Cantwell et al., Spatial patterns of pharmaceuticals and wastewater tracers in the Hudson River Estuary, Water Research 137 (2018)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582947"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Caffeine",
+   "aliases": [],
+   "category": "Stimulant",
+   "function": "Stimulant",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Detected in river water. Wastewater treatment removes most of it. Insufficient data here to rate biodegradability or toxicity.",
+   "sources": [
+    {
+     "title": "Cantwell et al., Spatial patterns of pharmaceuticals and wastewater tracers in the Hudson River Estuary, Water Research 137 (2018)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582947"
+    }
+   ],
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "name": "Palm Oil",
+   "aliases": [
+    "palm kernel oil",
+    "palm fat",
+    "palmolein"
+   ],
+   "category": "Oil",
+   "function": "Fat",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Oil palm expansion is a major driver of deforestation. This is a farming impact and is not part of the water/toxicity ratings.",
+   "sources": [
+    {
+     "title": "IUCN Issues Brief: Palm oil and biodiversity",
+     "url": "https://www.iucn.org/resources/issues-brief/palm-oil-and-biodiversity"
+    }
+   ],
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "name": "Aqua",
+   "aliases": [
+    "water",
+    "eau",
+    "purified water"
+   ],
+   "category": "Solvent",
+   "function": "Water (not scored)",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Water. It is not counted in any score.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sodium Chloride",
+   "aliases": [
+    "salt",
+    "sea salt"
+   ],
+   "category": "Mineral",
+   "function": "Seasoning, thickener",
+   "domains": [
+    "personal",
+    "cleaning",
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Carbonated Water",
+   "aliases": [
+    "sparkling water",
+    "carbonated spring water"
+   ],
+   "category": "Water",
+   "function": "Base liquid (not scored)",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Water. It is not counted in any score.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sugar",
+   "aliases": [
+    "sucrose",
+    "cane sugar",
+    "beet sugar"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Glucose",
+   "aliases": [
+    "dextrose",
+    "glucose syrup"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Fructose",
+   "aliases": [],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "High Fructose Corn Syrup",
+   "aliases": [
+    "hfcs",
+    "glucose-fructose syrup"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Aspartame",
+   "aliases": [
+    "e951"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Acesulfame Potassium",
+   "aliases": [
+    "acesulfame k",
+    "e950"
+   ],
+   "category": "Sweetener",
+   "function": "Sweetener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Taurine",
+   "aliases": [],
+   "category": "Amino acid",
+   "function": "Energy drink additive",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Glucuronolactone",
+   "aliases": [],
+   "category": "Additive",
+   "function": "Energy drink additive",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Inositol",
+   "aliases": [],
+   "category": "Additive",
+   "function": "Nutrient",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Niacinamide",
+   "aliases": [
+    "niacin",
+    "nicotinamide",
+    "vitamin b3"
+   ],
+   "category": "Vitamin",
+   "function": "Vitamin",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Pyridoxine Hydrochloride",
+   "aliases": [
+    "pyridoxine hcl",
+    "vitamin b6"
+   ],
+   "category": "Vitamin",
+   "function": "Vitamin",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Calcium Pantothenate",
+   "aliases": [
+    "calcium d-pantothenate",
+    "pantothenic acid",
+    "vitamin b5"
+   ],
+   "category": "Vitamin",
+   "function": "Vitamin",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Vitamin B12",
+   "aliases": [
+    "cyanocobalamin"
+   ],
+   "category": "Vitamin",
+   "function": "Vitamin",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Vitamin B2",
+   "aliases": [
+    "riboflavin"
+   ],
+   "category": "Vitamin",
+   "function": "Vitamin",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Ascorbic Acid",
+   "aliases": [
+    "vitamin c"
+   ],
+   "category": "Vitamin",
+   "function": "Antioxidant",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sodium Bicarbonate",
+   "aliases": [
+    "baking soda",
+    "sodium hydrogen carbonate"
+   ],
+   "category": "Mineral",
+   "function": "Acidity regulator",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Magnesium Carbonate",
+   "aliases": [],
+   "category": "Mineral",
+   "function": "Acidity regulator",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Phosphoric Acid",
+   "aliases": [
+    "e338"
+   ],
+   "category": "Acid",
+   "function": "Acidity regulator",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Malic Acid",
+   "aliases": [],
+   "category": "Acid",
+   "function": "Flavour",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Natural Flavors",
+   "aliases": [
+    "natural flavours",
+    "natural flavor",
+    "natural flavouring"
+   ],
+   "category": "Flavour",
+   "function": "Flavouring",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Artificial Flavors",
+   "aliases": [
+    "artificial flavours",
+    "natural and artificial flavors",
+    "flavouring",
+    "flavorings"
+   ],
+   "category": "Flavour",
+   "function": "Flavouring",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Colors",
+   "aliases": [
+    "colour",
+    "colours",
+    "color",
+    "colors added"
+   ],
+   "category": "Colour",
+   "function": "Colouring",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Caramel Color",
+   "aliases": [
+    "caramel colour",
+    "e150d"
+   ],
+   "category": "Colour",
+   "function": "Colouring",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Guarana Extract",
+   "aliases": [
+    "guarana"
+   ],
+   "category": "Plant extract",
+   "function": "Stimulant",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Ginseng Extract",
+   "aliases": [
+    "ginseng"
+   ],
+   "category": "Plant extract",
+   "function": "Additive",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Wheat Flour",
+   "aliases": [
+    "flour",
+    "enriched wheat flour"
+   ],
+   "category": "Grain",
+   "function": "Base ingredient",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Corn Starch",
+   "aliases": [
+    "maize starch",
+    "modified corn starch",
+    "modified starch"
+   ],
+   "category": "Starch",
+   "function": "Thickener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Maltodextrin",
+   "aliases": [],
+   "category": "Carbohydrate",
+   "function": "Filler",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Vegetable Oil",
+   "aliases": [
+    "vegetable fat"
+   ],
+   "category": "Oil",
+   "function": "Fat (source oil not stated)",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sunflower Oil",
+   "aliases": [],
+   "category": "Oil",
+   "function": "Fat",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Cocoa",
+   "aliases": [
+    "cocoa powder",
+    "cocoa mass",
+    "cocoa butter"
+   ],
+   "category": "Plant",
+   "function": "Flavour",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Milk",
+   "aliases": [
+    "milk powder",
+    "skimmed milk powder",
+    "whole milk powder"
+   ],
+   "category": "Dairy",
+   "function": "Base ingredient",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Whey Powder",
+   "aliases": [
+    "whey"
+   ],
+   "category": "Dairy",
+   "function": "Protein",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Soy Lecithin",
+   "aliases": [
+    "soya lecithin",
+    "lecithin"
+   ],
+   "category": "Emulsifier",
+   "function": "Emulsifier",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Monosodium Glutamate",
+   "aliases": [
+    "msg",
+    "e621"
+   ],
+   "category": "Flavour enhancer",
+   "function": "Flavour enhancer",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Yeast Extract",
+   "aliases": [],
+   "category": "Flavour",
+   "function": "Flavouring",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Guar Gum",
+   "aliases": [],
+   "category": "Thickener",
+   "function": "Thickener",
+   "domains": [
+    "food"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Polyquaternium-10",
+   "aliases": [
+    "polyquaternium 10"
+   ],
+   "category": "Polymer",
+   "function": "Conditioning",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Polyethylene",
+   "aliases": [
+    "microbeads",
+    "polyethylene beads"
+   ],
+   "category": "Plastic",
+   "function": "Exfoliant",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Cetearyl Alcohol",
+   "aliases": [
+    "cetyl alcohol",
+    "stearyl alcohol"
+   ],
+   "category": "Fatty alcohol",
+   "function": "Thickener, emollient",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Tocopherol",
+   "aliases": [
+    "tocopheryl acetate",
+    "vitamin e"
+   ],
+   "category": "Antioxidant",
+   "function": "Antioxidant",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Panthenol",
+   "aliases": [
+    "d-panthenol"
+   ],
+   "category": "Vitamin",
+   "function": "Conditioning",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Titanium Dioxide",
+   "aliases": [
+    "ci 77891"
+   ],
+   "category": "Pigment",
+   "function": "Whitener, UV filter",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Triclosan",
+   "aliases": [],
+   "category": "Preservative",
+   "function": "Antibacterial",
+   "domains": [
+    "personal"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sodium Carbonate",
+   "aliases": [
+    "soda ash",
+    "washing soda"
+   ],
+   "category": "Builder",
+   "function": "Alkali",
+   "domains": [
+    "cleaning"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sodium Hydroxide",
+   "aliases": [
+    "caustic soda",
+    "lye"
+   ],
+   "category": "Alkali",
+   "function": "pH adjuster",
+   "domains": [
+    "cleaning"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Sodium Hypochlorite",
+   "aliases": [
+    "bleach"
+   ],
+   "category": "Bleach",
+   "function": "Disinfectant",
+   "domains": [
+    "cleaning"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Benzalkonium Chloride",
+   "aliases": [],
+   "category": "Biocide",
+   "function": "Disinfectant",
+   "domains": [
+    "cleaning"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  },
+  {
+   "name": "Subtilisin",
+   "aliases": [
+    "protease"
+   ],
+   "category": "Enzyme",
+   "function": "Stain removal",
+   "domains": [
+    "cleaning"
+   ],
+   "water": "unknown",
+   "biodeg": "unknown",
+   "tox": "unknown",
+   "impact": "Insufficient data.",
+   "sources": [],
+   "confidence": "none",
+   "status": "needs_verification"
+  }
  ]
 }
