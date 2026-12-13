@@ -1,0 +1,26 @@
+{
+ "_note": "Starter reference set. Qualitative flags summarise commonly published regulatory/safety-assessment findings. Review and extend against primary sources (ECHA, EU Ecolabel, CIR, OECD 301 tests) before presenting as verified.",
+ "ingredients": [
+  {"inci":"Aqua","aliases":["water","eau"],"function":"Solvent","water":"low","biodeg":"yes","tox":"low","note":"Water; no environmental concern.","source":"General knowledge"},
+  {"inci":"Sodium Laureth Sulfate","aliases":["sles"],"function":"Cleansing surfactant","water":"medium","biodeg":"yes","tox":"medium","note":"Readily biodegradable, but surfactants can be toxic to aquatic organisms at higher concentrations.","source":"EU Detergents Regulation / ECHA"},
+  {"inci":"Sodium Lauryl Sulfate","aliases":["sls","sodium dodecyl sulfate"],"function":"Cleansing surfactant","water":"medium","biodeg":"yes","tox":"medium","note":"Readily biodegradable; classified as harmful to aquatic life at high concentrations.","source":"ECHA"},
+  {"inci":"Cocamidopropyl Betaine","aliases":["capb"],"function":"Mild surfactant, foam booster","water":"medium","biodeg":"yes","tox":"medium","note":"Biodegradable; some aquatic toxicity reported for the surfactant class.","source":"ECHA"},
+  {"inci":"Dimethicone","aliases":["silicone"],"function":"Conditioning silicone","water":"medium","biodeg":"no","tox":"low","note":"Not readily biodegradable; low acute toxicity but persistence is debated.","source":"ECHA / CIR"},
+  {"inci":"Glycerin","aliases":["glycerol"],"function":"Humectant","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable, low concern.","source":"CIR"},
+  {"inci":"Sodium Chloride","aliases":["salt"],"function":"Viscosity adjuster","water":"low","biodeg":"yes","tox":"low","note":"Inorganic salt; low concern at cosmetic levels.","source":"General knowledge"},
+  {"inci":"Citric Acid","aliases":[],"function":"pH adjuster","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable.","source":"CIR"},
+  {"inci":"Disodium EDTA","aliases":["edta","tetrasodium edta"],"function":"Chelating agent","water":"high","biodeg":"no","tox":"medium","note":"Poorly biodegradable; can persist in water and mobilise metals.","source":"ECHA / EU risk assessments"},
+  {"inci":"Phenoxyethanol","aliases":[],"function":"Preservative","water":"low","biodeg":"partial","tox":"medium","note":"Moderately biodegradable; some aquatic toxicity data.","source":"ECHA / CIR"},
+  {"inci":"Methylisothiazolinone","aliases":["mit"],"function":"Preservative (biocide)","water":"high","biodeg":"partial","tox":"high","note":"Biocide classified as very toxic to aquatic life.","source":"ECHA"},
+  {"inci":"Sodium Benzoate","aliases":[],"function":"Preservative","water":"low","biodeg":"yes","tox":"low","note":"Readily biodegradable.","source":"CIR"},
+  {"inci":"Polyquaternium-10","aliases":["polyquaternium 10"],"function":"Conditioning polymer","water":"medium","biodeg":"partial","tox":"unknown","note":"Cationic polymer; limited public biodegradation data.","source":"Limited data"},
+  {"inci":"Parfum","aliases":["fragrance","perfume","aroma"],"function":"Fragrance (undisclosed mixture)","water":"unknown","biodeg":"unknown","tox":"unknown","note":"Composition is undisclosed, so impact cannot be assessed.","source":"-"},
+  {"inci":"Polyethylene","aliases":["microbeads","polyethylene beads"],"function":"Exfoliant (microplastic)","water":"high","biodeg":"no","tox":"medium","note":"Microplastics persist in waterways; banned in rinse-off products in several countries.","source":"EU / national microbead bans"},
+  {"inci":"Sodium Tripolyphosphate","aliases":["phosphates","sodium phosphate"],"function":"Builder (detergents)","water":"high","biodeg":"no","tox":"low","note":"Phosphates contribute to eutrophication of water bodies.","source":"EU Detergents Regulation"}
+ ],
+ "alternatives":[
+  {"name":"Solid shampoo bar","brand":"Example brand (demo)","emoji":"🧼","why":"No plastic bottle and little or no water in the formula.","demo_note":"Illustrative product type, not a verified product."},
+  {"name":"Refillable shampoo, short ingredient list","brand":"Example brand (demo)","emoji":"♻️","why":"Reusable packaging and fewer persistent ingredients.","demo_note":"Illustrative product type, not a verified product."},
+  {"name":"Certified-ecolabel shampoo","brand":"Example brand (demo)","emoji":"🌿","why":"Ecolabel schemes (e.g. EU Ecolabel) set limits on hazardous and poorly biodegradable ingredients.","demo_note":"Illustrative product type, not a verified product."}
+ ]
+}

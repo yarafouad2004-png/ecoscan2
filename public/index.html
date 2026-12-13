@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoScan – Smart Environmental Product Analyzer</title>
+<meta name="description" content="Scan a product label and see the environmental impact of its ingredients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="leaves" aria-hidden="true"></div>
+<header class="nav"><a class="logo" href="#home"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M5 27C5 12 14 5 28 4c0 14-7 23-21 23z" fill="#a8c96b"/><path d="M5 27C11 18 16 13 24 9" stroke="#1f4a2c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>EcoScan</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav><a href="#home">Home</a><a href="#scanner">Scan Product</a><a href="#how">How It Works</a><a href="#about">About Us</a></nav></header>
+
+<main>
+<section id="home" class="hero">
+ <div class="hero-text">
+  <h1>Know What's Inside. Understand Its Impact.</h1>
+  <p>Point EcoScan at a product label. It reads the ingredient list, matches each ingredient to a reference database, and shows what is known &ndash; and what isn't &ndash; about its effect on water and ecosystems.</p>
+  <div class="btns"><a class="btn primary" href="#scanner">Scan your product</a><a class="btn ghost" href="#how">Learn more</a></div>
+ </div>
+ <div class="hero-visual glass" aria-hidden="true">
+  <div class="bottle"><div class="cap"></div><div class="label">SHAMPOO<br><small>Aqua, Sodium Laureth Sulfate…</small></div><div class="scanline"></div></div>
+  <div class="chip c1">Water risk · Medium</div><div class="chip c2">Biodegradable · Partly</div><div class="chip c3">Confidence · 88%</div>
+ </div>
+ <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 40 360 40 560 100s400 80 560 10 240-30 320-10v130H0z" fill="#6f9a45"/><path d="M0 170C240 100 420 110 640 150s420 30 800-40v110H0z" fill="#3f7a3a"/><path d="M0 210C300 160 600 190 900 175s400-30 540-5v50H0z" fill="#1f4a2c"/></svg>
+</section>
+
+<section class="band stats"><div class="wrap grid4">
+ <div><b>~8 million</b><span>tonnes of plastic enter the oceans each year (UNEP estimate)</span></div>
+ <div><b>1 in 3</b><span>shoppers say they want sustainable products &ndash; but labels are hard to read</span></div>
+ <div><b>0</b><span>scores invented here: unknown data is shown as unknown</span></div>
+ <div><b>100%</b><span>of demo data is labelled as demo</span></div>
+</div><p class="wrap fine">Figures in this strip are general awareness indicators; verify against the cited organisations before publishing.</p></section>
+
+<section id="scanner" class="wrap">
+ <h2>Scan your product</h2>
+ <div class="scan-grid">
+  <div class="glass scan-card">
+   <div class="frame" id="frame"><div class="corners"></div><img id="preview" alt="Product preview" hidden><div class="empty" id="empty"><span>🌱</span>Drop a photo of the ingredient label here</div></div>
+   <input type="file" id="file" accept="image/*" hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
+   <div class="btns"><button class="btn primary" id="upl">Upload image</button><button class="btn ghost" id="camBtn">Use camera</button><button class="btn ghost" id="rm" hidden>Remove image</button></div>
+  </div>
+  <div class="glass scan-card">
+   <label>Product name <input id="pname" placeholder="e.g. Herbal shampoo"></label>
+   <label>Brand <input id="pbrand" placeholder="Optional"></label>
+   <label>Category <select id="pcat"><option>Personal care</option><option>Household cleaning</option><option>Food</option><option>Other</option></select></label>
+   <label>Packaging <select id="ppack"><option value="">Not specified</option><option value="plastic">Plastic</option><option value="bioplastic">Bioplastic</option><option value="glass">Glass</option><option value="metal">Metal</option><option value="paper">Paper / cardboard</option></select></label>
+   <label>Ingredients <small>Filled from the photo by OCR. Check and correct it, or type your own.</small><textarea id="ings" rows="5" placeholder="Aqua, Sodium Laureth Sulfate, Glycerin…"></textarea></label>
+   <div class="btns"><button class="btn primary" id="go">Analyze product</button><button class="btn ghost" id="demo">Try the demo shampoo</button></div>
+   <p class="status" id="status" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<section id="results" class="wrap" hidden>
+ <h2>Analysis</h2>
+ <div class="banner" id="banner"></div>
+ <div class="res-grid">
+  <div class="glass ring-card"><div id="ring"></div><h3 id="rating"></h3><p id="conf"></p></div>
+  <div class="glass"><h3>Environmental categories</h3><div id="cats"></div><p class="fine" id="method"></p></div>
+ </div>
+ <div class="glass" id="aiBox" hidden><h3>AI-generated summary</h3><p id="ai"></p><p class="fine">Generated from the matched data above. It is not a verified source.</p></div>
+ <div class="glass"><h3>Ingredients</h3><div class="tablewrap"><table><thead><tr><th>Ingredient</th><th>Role</th><th>Water</th><th>Biodegradable</th><th>Toxicity</th><th>Notes &amp; source</th></tr></thead><tbody id="rows"></tbody></table></div><p id="unmatched" class="fine"></p></div>
+ <h3 class="alt-title" id="altTitle" hidden>Lower-impact alternatives to look for</h3>
+ <div class="alts" id="alts"></div>
+</section>
+
+<section id="how" class="band"><div class="wrap">
+ <h2>How it works</h2>
+ <ol class="steps"><li><h3>Photograph the label</h3><p>Upload a photo or use your camera on the ingredient list.</p></li><li><h3>Read and match</h3><p>OCR extracts the text in your browser. Each ingredient is matched against a structured database.</p></li><li><h3>See the impact</h3><p>You get category scores, a confidence level, and a clear list of what is missing.</p></li></ol>
+</div></section>
+
+<section id="about" class="wrap about">
+ <h2>Green marketing, without the greenwash</h2>
+ <div class="grid3">
+  <article class="glass"><h3>What is green marketing?</h3><p>Promoting products on the basis of real environmental benefits, such as less hazardous ingredients, reusable packaging or lower emissions.</p></article>
+  <article class="glass"><h3>What is greenwashing?</h3><p>Overstating or inventing environmental benefits. Warning signs: vague words (&ldquo;natural&rdquo;, &ldquo;eco&rdquo;), leaf imagery with no proof, and claims about one trait that hide other impacts.</p></article>
+  <article class="glass"><h3>How to spot it</h3><p>Look for named certifications, a full ingredient list, specific numbers and third-party verification. EcoScan shows what the ingredient list supports &ndash; and what it can't.</p></article>
+ </div>
+ <p class="fine">EcoScan is a university project. Scores are indicative, based on a limited reference database, and are not a substitute for a full life-cycle assessment.</p>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div><b>EcoScan</b><p>Scan the QR code to open this site on your phone.</p></div><div id="qr" class="qr" aria-label="QR code for this website"></div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
